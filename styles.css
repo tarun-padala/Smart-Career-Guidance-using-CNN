@@ -1,0 +1,57 @@
+body {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh;
+    transition: background-image 1s ease-in-out;
+}
+
+.title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    margin-top: 20px;
+}
+
+.user-data {
+    background-color: #f1f8ff;
+    border: 1px solid #ccc;
+    padding: 20px;
+    border-radius: 10px;
+    width: 50%;
+    margin: 20px auto;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form {
+    background-color: #f1f8ff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 60%;
+    margin: 40px auto 20px;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+#changeBackground {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.user-data h5,
+.contact-form h5 {
+    font-size: 18px;
+}
+
+.user-data p,
+.contact-form label {
+    font-size: 14px;
+    margin: 5px 0;
+}

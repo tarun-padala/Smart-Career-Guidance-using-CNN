@@ -1,0 +1,17 @@
+<form onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder="Enter Email">
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm() {
+    let name = document.getElementById('name').value;
+    let email = document.getElementById('email').value;
+    if (!name || !email.includes('@')) {
+        alert("Invalid input! Please enter a valid name and email.");
+        return false;
+    }
+    return true;
+}
+</script>

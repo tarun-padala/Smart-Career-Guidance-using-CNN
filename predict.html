@@ -1,0 +1,339 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">Career Prediction</h2>
+            
+            {% if prediction %}
+            <div class="alert alert-success text-center mb-4">
+                <h4 class="alert-heading">Your Predicted Career Path</h4>
+                <p class="display-6">{{ prediction }}</p>
+            </div>
+
+            {% if show_path_choice %}
+            <div class="path-choice mb-4">
+                <h4 class="text-center mb-3">What would you like to explore?</h4>
+                <div class="row justify-content-center g-3">
+                    <div class="col-md-6">
+                        <form method="POST" class="d-grid">
+                            <input type="hidden" name="career_prediction" value="{{ prediction }}">
+                            <input type="hidden" name="path_type" value="education">
+                            <button type="submit" class="btn btn-primary btn-lg p-4">
+                                <i class="fas fa-graduation-cap mb-2 display-6"></i>
+                                <div class="h5">Educational Path</div>
+                                <small class="text-light">View recommended courses and academic journey</small>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="col-md-6">
+                        <form method="POST" class="d-grid">
+                            <input type="hidden" name="career_prediction" value="{{ prediction }}">
+                            <input type="hidden" name="path_type" value="job">
+                            <button type="submit" class="btn btn-success btn-lg p-4">
+                                <i class="fas fa-briefcase mb-2 display-6"></i>
+                                <div class="h5">Job Path</div>
+                                <small class="text-light">Explore immediate and future job opportunities</small>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if career_path %}
+            <div class="career-recommendations mb-4">
+                <h4 class="mb-3">
+                    {% if path_type == 'education' %}
+                    Recommended Educational Path
+                    {% else %}
+                    Career Opportunities
+                    {% endif %}
+                </h4>
+                
+                {% if career_path.message %}
+                    <div class="alert alert-info" role="alert">
+                        {{ career_path.message }}
+                    </div>
+                {% else %}
+                    {% if path_type == 'education' %}
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h4 class="card-title"><i class="fas fa-graduation-cap"></i> Educational Path</h4>
+                                
+                                {% if career_path.stream %}
+                                <div class="alert alert-info">
+                                    <strong>Recommended Stream:</strong> {{ career_path.stream }}
+                                </div>
+                                {% endif %}
+
+                                {% if career_path.after_10th %}
+                                <h5><i class="fas fa-school"></i> After 10th Options:</h5>
+                                <ul class="list-group mb-3">
+                                    {% for option in career_path.after_10th %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ option }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+
+                                {% if career_path.after_12th %}
+                                <h5><i class="fas fa-university"></i> After 12th Options:</h5>
+                                <ul class="list-group mb-3">
+                                    {% for option in career_path.after_12th %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ option }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+
+                                {% if career_path.recommended_courses %}
+                                <h5><i class="fas fa-book"></i> Recommended Courses:</h5>
+                                <ul class="list-group">
+                                    {% for course in career_path.recommended_courses %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ course }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h4 class="card-title"><i class="fas fa-briefcase"></i> Career Path</h4>
+
+                                {% if career_path.jobs %}
+                                <h5><i class="fas fa-star"></i> Career Opportunities:</h5>
+                                <ul class="list-group mb-3">
+                                    {% for job in career_path.jobs %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ job }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+
+                                {% if career_path.immediate_jobs_10th %}
+                                <h5><i class="fas fa-briefcase"></i> Job Options After 10th:</h5>
+                                <ul class="list-group mb-3">
+                                    {% for job in career_path.immediate_jobs_10th %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ job }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+
+                                {% if career_path.immediate_jobs_12th %}
+                                <h5><i class="fas fa-briefcase"></i> Job Options After 12th:</h5>
+                                <ul class="list-group mb-3">
+                                    {% for job in career_path.immediate_jobs_12th %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ job }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+
+                                {% if career_path.recommended_courses %}
+                                <h5><i class="fas fa-book"></i> Recommended Courses for Career Growth:</h5>
+                                <ul class="list-group">
+                                    {% for course in career_path.recommended_courses %}
+                                    <li class="list-group-item"><i class="fas fa-angle-right"></i> {{ course }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <div class="text-center mb-4">
+                <form method="POST" class="d-inline-block">
+                    <input type="hidden" name="career_prediction" value="{{ prediction }}">
+                    <input type="hidden" name="path_type" value="{% if path_type == 'education' %}job{% else %}education{% endif %}">
+                    <button type="submit" class="btn btn-outline-primary">
+                        Switch to {% if path_type == 'education' %}Job{% else %}Educational{% endif %} Path
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+            {% endif %}
+
+            {% if not prediction or (prediction and not show_path_choice and not career_path) %}
+            <form method="POST">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Gender</label>
+                        <select class="form-select" name="gender" required>
+                            <option value="0">Male</option>
+                            <option value="1">Female</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <label class="form-label">Part-Time Job</label>
+                        <select class="form-select" name="part_time_job" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Extracurricular Activities</label>
+                        <select class="form-select" name="extracurricular_activities" required>
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Weekly Self-Study Hours</label>
+                        <input type="number" class="form-control" name="weekly_self_study_hours" min="0" max="168" required>
+                        <small class="form-text text-muted">Maximum 168 hours per week (24 hours/day * 7 days)</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="math_score">Math Score:</label>
+                                <input type="number" class="form-control score-input" id="math_score" name="math_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="history_score">History Score:</label>
+                                <input type="number" class="form-control score-input" id="history_score" name="history_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="physics_score">Physics Score:</label>
+                                <input type="number" class="form-control score-input" id="physics_score" name="physics_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="chemistry_score">Chemistry Score:</label>
+                                <input type="number" class="form-control score-input" id="chemistry_score" name="chemistry_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="biology_score">Biology Score:</label>
+                                <input type="number" class="form-control score-input" id="biology_score" name="biology_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="english_score">English Score:</label>
+                                <input type="number" class="form-control score-input" id="english_score" name="english_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="geography_score">Geography Score:</label>
+                                <input type="number" class="form-control score-input" id="geography_score" name="geography_score" min="0" max="100" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="total_score">Total Score:</label>
+                                <input type="number" class="form-control" id="total_score" name="total_score" readonly>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="avg_score">Average Score:</label>
+                                <input type="number" class="form-control" id="avg_score" name="avg_score" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                        // Function to calculate total and average scores
+                        function calculateScores() {
+                            const scoreInputs = document.querySelectorAll('.score-input');
+                            let total = 0;
+                            let validScores = 0;
+
+                            scoreInputs.forEach(input => {
+                                const value = parseFloat(input.value) || 0;
+                                if (value > 0) {
+                                    total += value;
+                                    validScores++;
+                                }
+                            });
+
+                            const totalScoreInput = document.getElementById('total_score');
+                            const avgScoreInput = document.getElementById('avg_score');
+
+                            totalScoreInput.value = total;
+                            avgScoreInput.value = validScores > 0 ? (total / validScores).toFixed(2) : 0;
+                        }
+
+                        // Add event listeners to all score inputs
+                        document.querySelectorAll('.score-input').forEach(input => {
+                            input.addEventListener('input', calculateScores);
+                        });
+                    </script>
+
+                    <div class="col-12">
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Predict Career</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.career-recommendations {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.career-recommendations h4 {
+    color: #0d6efd;
+}
+
+.career-recommendations h5 {
+    color: #198754;
+    margin-top: 15px;
+}
+
+.career-recommendations .list-group-item {
+    border-left: 4px solid #0d6efd;
+}
+
+.career-recommendations ul:not(.list-group) {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.career-recommendations ul:not(.list-group) li {
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.path-choice .btn {
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.path-choice .btn:hover {
+    transform: translateY(-5px);
+}
+
+.path-choice .fas {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+</style>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}

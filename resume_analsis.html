@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Summary Banner -->
+    <div class="alert alert-success mb-4" role="alert">
+        <h5 class="mb-1"><i class="fas fa-lightbulb"></i> Personalized Recommendations</h5>
+        <p class="mb-0">Based on your <strong>graduation</strong>, <strong>skills</strong>, and <strong>certifications</strong> identified from your uploaded resume, we have generated the most relevant courses and career/job paths for you. Review the sections below for your tailored guidance.</p>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-chart-bar"></i> Resume Analysis Results</h4>
+                </div>
+                <div class="card-body">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <div class="row">
+                        <!-- Skills Section -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-tools"></i> Identified Skills</h5>
+                                </div>
+                                <div class="card-body">
+                                    {% if skills %}
+                                        <ul class="list-group">
+                                            {% for skill in skills %}
+                                                <li class="list-group-item">{{ skill }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <p class="text-muted">No specific skills identified.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Education Section -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-graduation-cap"></i> Education Details</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Current Level:</strong> {{ education }}</p>
+                                    {% if stream %}
+                                        <p><strong>Stream:</strong> {{ stream }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Certifications Section -->
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-certificate"></i> Certifications</h5>
+                                </div>
+                                <div class="card-body">
+                                    {% if certifications %}
+                                        <ul class="list-group">
+                                            {% for cert in certifications %}
+                                                <li class="list-group-item">{{ cert }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <p class="text-muted">No certifications found in your resume.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div class="row">
+                        <div class="col-md-12 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0"><i class="fas fa-briefcase"></i> Experience</h5>
+                                </div>
+                                <div class="card-body">
+                                    {% if experience and experience|length > 0 %}
+                                        <ul class="list-group">
+                                            {% for exp in experience %}
+                                                <li class="list-group-item">{{ exp }}</li>
+                                            {% endfor %}
+                                        </ul>
+                                    {% else %}
+                                        <p class="text-muted">No experience found in your resume.</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Paths -->
+
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-map-signs"></i> Recommended Career Paths</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if recommended_paths %}
+                                <ul>
+                                    {% for path in recommended_paths %}
+                                        {% if path is string %}
+                                            <li>{{ path }}</li>
+                                        {% endif %}
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p>No recommended career paths found based on your skills and education.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Recommended Courses -->
+                    {% if recommended_courses %}
+                    <div class="row">
+                        <div class="col-md-12 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0"><i class="fas fa-book-open"></i> Recommended Courses</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul class="list-group">
+                                        {% for course in recommended_courses %}
+                                        <li class="list-group-item">
+                                            <strong>{{ course.course }}</strong><br>
+                                            <span><strong>Duration:</strong> {{ course.duration }}</span><br>
+                                            <span><strong>Required Skills:</strong> {{ course.required_skills }}</span><br>
+                                            <span><strong>Benefit:</strong> {{ course.benefit }}</span>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Action Buttons -->
+                    <div class="mt-4">
+                        <a href="{{ url_for('upload_resume') }}" class="btn btn-secondary me-2">
+                            <i class="fas fa-upload me-2"></i>Upload Another Resume
+                        </a>
+                        <a href="{{ url_for('explore_paths') }}" class="btn btn-primary">
+                            <i class="fas fa-search me-2"></i>Explore All Paths
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

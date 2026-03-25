@@ -1,0 +1,10 @@
+// styles.scss
+$primary-color: #3498db;
+
+body {
+    background-color: $primary-color;
+    h1 {
+        font-size: 24px;
+        color: white;
+    }
+}

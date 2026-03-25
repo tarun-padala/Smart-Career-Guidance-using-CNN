@@ -1,0 +1,89 @@
+<select class="form-control" id="education_level" name="education_level" required>
+    <option value="">Select Education Level</option>
+    <option value="10th">10th Standard</option>
+    <option value="12th">12th Standard</option>
+    <option value="degree">Degree</option>
+    <option value="medical">Medical</option>
+    <option value="teaching">Teaching</option>
+    <option value="diploma">Diploma</option>
+    <option value="professional">Any other professional/vocational</option>
+</select>
+
+<div id="stream-group" style="display:none; margin-top: 1em;">
+    <select class="form-control" id="stream" name="stream">
+        <option value="">Select Stream</option>
+    </select>
+</div>
+
+<script>
+const streamOptions = {
+    "10th": [
+        {value: "Intermediate", text: "Intermediate"},
+        {value: "Polytechnic", text: "Polytechnic"},
+        {value: "ITI", text: "ITI"},
+        {value: "ParaMedical", text: "ParaMedical"},
+        {value: "Short Term Course", text: "Short Term Course"}
+    ],
+    "12th": [
+        {value: "MPC", text: "MPC (Mathematics, Physics, Chemistry)"},
+        {value: "BiPC", text: "BiPC (Biology, Physics, Chemistry)"},
+        {value: "HEC", text: "HEC (History, Economics, Civics)"},
+        {value: "MEC", text: "MEC (Mathematics, Economics, Commerce)"},
+        {value: "CEC", text: "CEC (Civics, Economics, Commerce)"}
+    ],
+    "degree": [
+        {value: "Engineering", text: "Engineering"},
+        {value: "Medical", text: "Medical"},
+        {value: "Commerce", text: "Commerce"},
+        {value: "Arts", text: "Arts"},
+        {value: "Science", text: "Science"}
+    ],
+    "medical": [
+        {value: "MBBS", text: "MBBS"},
+        {value: "BDS", text: "BDS"},
+        {value: "BPharma", text: "BPharma"},
+        {value: "BAMS", text: "BAMS"},
+        {value: "BHMS", text: "BHMS"}
+    ],
+    "teaching": [
+        {value: "BEd", text: "BEd"},
+        {value: "D.Ed", text: "D.Ed"},
+        {value: "MEd", text: "MEd"},
+        {value: "Primary Teacher Training", text: "Primary Teacher Training"},
+        {value: "Secondary Teacher Training", text: "Secondary Teacher Training"}
+    ],
+    "diploma": [
+        {value: "Engineering", text: "Engineering"},
+        {value: "Medical", text: "Medical"},
+        {value: "IT", text: "IT"},
+        {value: "Hotel Management", text: "Hotel Management"},
+        {value: "Fashion Design", text: "Fashion Design"}
+    ],
+    "professional": [
+        {value: "Chartered Accountant", text: "Chartered Accountant"},
+        {value: "Company Secretary", text: "Company Secretary"},
+        {value: "Cost Accountant", text: "Cost Accountant"},
+        {value: "Law", text: "Law"},
+        {value: "Architecture", text: "Architecture"}
+    ]
+};
+
+document.getElementById('education_level').addEventListener('change', function() {
+    const streamGroup = document.getElementById('stream-group');
+    const streamSelect = document.getElementById('stream');
+    const selected = this.value;
+    streamSelect.innerHTML = '<option value="">Select Stream</option>'; // Reset
+
+    if (streamOptions[selected]) {
+        streamOptions[selected].forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt.value;
+            option.text = opt.text;
+            streamSelect.appendChild(option);
+        });
+        streamGroup.style.display = 'block';
+    } else {
+        streamGroup.style.display = 'none';
+    }
+});
+</script>

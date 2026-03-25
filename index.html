@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <div class="card p-5">
+            <h1 class="display-4 mb-4">Welcome to Career Predictor</h1>
+            <p class="lead mb-4">
+                Discover your potential career path based on your academic performance and personal factors.
+                Our advanced AI model will help guide you towards your ideal profession.
+            </p>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">Make a Prediction</a>
+            {% else %}
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-4">Login</a>
+                    <a href="{{ url_for('signup') }}" class="btn btn-outline-primary btn-lg px-4">Sign Up</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Help Section: How to Upload Resume -->
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="alert alert-info">
+            <h4 class="alert-heading"><i class="fas fa-question-circle"></i> How to Upload Your Resume</h4>
+            <ul class="mb-2">
+                <li>Login to your account (or sign up if you are new).</li>
+                <li>Navigate to the <strong>Upload Resume</strong> section from the main menu or click the button below (if logged in).</li>
+                <li>You can upload your resume in <strong>PDF</strong>, <strong>DOC</strong>, or <strong>DOCX</strong> format.</li>
+                <li>After uploading, our AI will analyze your resume and suggest the best career paths for you.</li>
+            </ul>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('upload_resume') }}" class="btn btn-success mt-2">
+                <i class="fas fa-upload"></i> Go to Resume Upload
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

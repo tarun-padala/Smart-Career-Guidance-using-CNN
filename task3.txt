@@ -1,0 +1,15 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Mobile view adjustments */
+@media screen and (max-width: 600px) {
+    h1 {
+        font-size: 20px;
+        color: red;
+    }
+    p {
+        font-size: 14px;
+    }
+}

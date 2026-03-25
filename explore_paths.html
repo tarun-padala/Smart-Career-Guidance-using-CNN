@@ -1,0 +1,897 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show" role="alert">
+                            {% if category == 'error' %}
+                                <i class="fas fa-exclamation-triangle"></i>
+                            {% elif category == 'warning' %}
+                                <i class="fas fa-exclamation-circle"></i>
+                            {% else %}
+                                <i class="fas fa-info-circle"></i>
+                            {% endif %}
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4">
+                        <i class="fas fa-sitemap"></i> 
+                    </h2>
+
+                    <div class="tree-container">
+                        {% if not current_education %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <div class="mb-4">
+          <label for="education_level" class="form-label">Education Level</label>
+          <select class="form-select" id="education_level" name="education_level" required>
+            <option value="">Select Education Level</option>
+            <option value="10th">10th Standard</option>
+            <option value="12th">12th Standard</option>
+            <option value="degree">Degree</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+                        {% elif current_education == '10th' and not path_type %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <input type="hidden" name="education_level" value="10th">
+        <div class="mb-4">
+          <label for="path_type" class="form-label">Choose Path Type</label>
+          <select class="form-select" id="path_type" name="path_type" required>
+            <option value="">Select Path Type</option>
+            <option value="education">Education</option>
+            <option value="job">Job</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == '10th' and path_type == 'job' and not job_list %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Govt/Private Job
+        </h2>
+        <input type="hidden" name="education_level" value="10th">
+        <input type="hidden" name="path_type" value="job">
+        <div class="mb-4">
+          <label for="job_type" class="form-label">Select Job Type</label>
+          <select class="form-select" id="job_type" name="job_type" required>
+            <option value="">Select Job Type</option>
+            <option value="government">Government Job</option>
+            <option value="private">Private Job</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == '10th' and path_type == 'job' and job_list %}
+<div class="d-flex justify-content-center mt-5">
+  <div class="card w-50">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">
+        <i class="fas fa-briefcase"></i> {{ job_type_display }}
+      </h2>
+      <ul class="list-group mb-3">
+        {% for job in job_list %}
+        <li class="list-group-item">{{ job }}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('explore_paths') }}" class="btn btn-secondary">Start Over</a>
+    </div>
+  </div>
+</div>
+{% elif current_education == '12th' and path_type == 'job' and job_list %}
+<div class="d-flex justify-content-center mt-5">
+  <div class="card w-50">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">
+        <i class="fas fa-briefcase"></i> {{ job_type_display }}
+      </h2>
+      <ul class="list-group mb-3">
+        {% for job in job_list %}
+        <li class="list-group-item">{{ job }}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('explore_paths') }}" class="btn btn-secondary">Start Over</a>
+    </div>
+  </div>
+</div>
+{% elif current_education == 'degree' and path_type == 'job' and job_list %}
+<div class="d-flex justify-content-center mt-5">
+  <div class="card w-50">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">
+        <i class="fas fa-briefcase"></i> {{ job_type_display }}
+      </h2>
+      <ul class="list-group mb-3">
+        {% for job in job_list %}
+        <li class="list-group-item">{{ job }}</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('explore_paths') }}" class="btn btn-secondary">Start Over</a>
+    </div>
+  </div>
+</div>
+{% elif education_tree %}
+<div class="d-flex justify-content-center mt-5">
+  <div class="card w-75">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">
+        <i class="fas fa-sitemap"></i> Education Path: {{ stream }}
+      </h2>
+      <div class="result-group">
+        {% if current_education == '10th' %}
+          {% if stream == 'Intermediate' %}
+            <h5><i class="fas fa-book"></i> Available Streams</h5>
+            <ul>
+              {% for sname, sdetails in education_tree['Streams'].items() %}
+                <li>
+                  <strong>{{ sname }}</strong>
+                  <ul>
+                    <li><em>Duration:</em> {{ sdetails['Duration'] }}</li>
+                    <li><em>Benefit:</em> {{ sdetails['Benefit'] }}</li>
+                  </ul>
+                </li>
+              {% endfor %}
+            </ul>
+          {% elif stream == 'Polytechnic' %}
+            <h5><i class="fas fa-book"></i> Diplomas</h5>
+            <ul>
+              {% for diploma in education_tree['Diplomas'] %}
+                <li>{{ diploma }}</li>
+              {% endfor %}
+            </ul>
+            <ul>
+              <li><em>Duration:</em> {{ education_tree['Duration'] }}</li>
+              <li><em>Benefit:</em> {{ education_tree['Benefit'] }}</li>
+            </ul>
+          {% elif stream == 'ITI' %}
+            <h5><i class="fas fa-book"></i> Trades</h5>
+            <ul>
+              {% for trade in education_tree['Trades'] %}
+                <li>{{ trade }}</li>
+              {% endfor %}
+            </ul>
+            <ul>
+              <li><em>Duration:</em> {{ education_tree['Duration'] }}</li>
+              <li><em>Benefit:</em> {{ education_tree['Benefit'] }}</li>
+            </ul>
+          {% elif stream == 'ParaMedical' %}
+            <h5><i class="fas fa-book"></i> Diplomas</h5>
+            <ul>
+              {% for diploma in education_tree['Diplomas'] %}
+                <li>{{ diploma }}</li>
+              {% endfor %}
+            </ul>
+            <ul>
+              <li><em>Duration:</em> {{ education_tree['Duration'] }}</li>
+              <li><em>Benefit:</em> {{ education_tree['Benefit'] }}</li>
+            </ul>
+          {% elif stream == 'Short Term Course' %}
+            <h5><i class="fas fa-book"></i> Courses</h5>
+            <ul>
+              {% for course in education_tree['Courses'] %}
+                <li>{{ course }}</li>
+              {% endfor %}
+            </ul>
+            <ul>
+              <li><em>Duration:</em> {{ education_tree['Duration'] }}</li>
+              <li><em>Benefit:</em> {{ education_tree['Benefit'] }}</li>
+            </ul>
+          {% endif %}
+        {% else %}
+          <h5><i class="fas fa-book"></i> Recommended Courses</h5>
+          <ul>
+            {% for course in education_tree['Recommended Courses'] %}
+              {% if course is string %}
+                <li>{{ course }}</li>
+              {% else %}
+                {% for name, details in course.items() %}
+                  <li>
+                    <strong>{{ name }}</strong>
+                    <ul>
+                      {% for k, v in details.items() %}
+                        <li><em>{{ k }}:</em> {{ v }}</li>
+                      {% endfor %}
+                    </ul>
+                  </li>
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+      <a href="{{ url_for('explore_paths') }}" class="btn btn-secondary mt-3">Start Over</a>
+    </div>
+  </div>
+</div>
+{% elif current_education == '10th' and path_type == 'education' and not stream %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <input type="hidden" name="education_level" value="10th">
+        <input type="hidden" name="path_type" value="education">
+        <div class="mb-4">
+          <label for="stream" class="form-label">Stream</label>
+          <select class="form-select" id="stream" name="stream" required>
+            <option value="">Select Stream</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Polytechnic">Polytechnic</option>
+            <option value="ITI">ITI</option>
+            <option value="ParaMedical">ParaMedical</option>
+            <option value="Short Term Course">Short Term Course</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == '12th' and not path_type %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <input type="hidden" name="education_level" value="12th">
+        <div class="mb-4">
+          <label for="path_type" class="form-label">Choose Path Type</label>
+          <select class="form-select" id="path_type" name="path_type" required>
+            <option value="">Select Path Type</option>
+            <option value="education">Education</option>
+            <option value="job">Job</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == '12th' and path_type == 'job' and not stream %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Govt/Private Job
+        </h2>
+        <input type="hidden" name="education_level" value="12th">
+        <input type="hidden" name="path_type" value="job">
+        <div class="mb-4">
+          <label for="job_type" class="form-label">Select Job Type</label>
+          <select class="form-select" id="job_type" name="job_type" required>
+            <option value="">Select Job Type</option>
+            <option value="government">Government Job</option>
+            <option value="private">Private Job</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == '12th' and path_type == 'education' and not stream %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <input type="hidden" name="education_level" value="12th">
+        <input type="hidden" name="path_type" value="education">
+        <div class="mb-4">
+          <label for="stream" class="form-label">Stream</label>
+          <select class="form-select" id="stream" name="stream" required>
+            <option value="">Select Stream</option>
+            <option value="MPC">MPC (Mathematics, Physics, Chemistry)</option>
+            <option value="BiPC">BiPC (Biology, Physics, Chemistry)</option>
+            <option value="HEC">HEC (History, Economics, Civics)</option>
+            <option value="MEC">MEC (Mathematics, Economics, Commerce)</option>
+            <option value="CEC">CEC (Civics, Economics, Commerce)</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == 'degree' and not path_type %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <input type="hidden" name="education_level" value="degree">
+        <div class="mb-4">
+          <label for="path_type" class="form-label">Choose Path Type</label>
+          <select class="form-select" id="path_type" name="path_type" required>
+            <option value="">Select Path Type</option>
+            <option value="education">Education</option>
+            <option value="job">Job</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == 'degree' and path_type == 'job' and not stream %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Govt/Private Job
+        </h2>
+        <input type="hidden" name="education_level" value="degree">
+        <input type="hidden" name="path_type" value="job">
+        <div class="mb-4">
+          <label for="job_type" class="form-label">Select Job Type</label>
+          <select class="form-select" id="job_type" name="job_type" required>
+            <option value="">Select Job Type</option>
+            <option value="government">Government Job</option>
+            <option value="private">Private Job</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif current_education == 'degree' and path_type == 'education' and not stream %}
+<div class="d-flex justify-content-center mt-5">
+  <form method="POST" class="w-50">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title text-center mb-4">
+          <i class="fas fa-sitemap"></i> Explore Career Paths
+        </h2>
+        <input type="hidden" name="education_level" value="degree">
+        <input type="hidden" name="path_type" value="education">
+        <div class="mb-4">
+          <label for="stream" class="form-label">Stream</label>
+          <select class="form-select" id="stream" name="stream" required>
+            <option value="">Select Stream</option>
+            <option value="B.Sc">B.Sc</option>
+            <option value="B.Com">B.Com</option>
+            <option value="B.A">B.A</option>
+            <option value="BBA">BBA</option>
+            <option value="BCA">BCA</option>
+            <option value="B.Tech">B.Tech</option>
+            <option value="B.E">B.E</option>
+            <option value="B.Pharm">B.Pharm</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Continue</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% elif not path_type %}
+                        <!-- Second Level - Path Type -->
+                        <div class="tree">
+                            <div class="node root-node">
+                                <div class="content active">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>{{ current_education }}</span>
+                                </div>
+                                <div class="children">
+                                    <form method="POST" class="branch-options">
+                                        <input type="hidden" name="education_level" value="{{ current_education }}">
+                                        <button type="submit" class="btn btn-node" name="path_type" value="education">
+                                            <i class="fas fa-book"></i>
+                                            <span>Education Path</span>
+                                        </button>
+                                        <button type="submit" class="btn btn-node" name="path_type" value="job">
+                                            <i class="fas fa-briefcase"></i>
+                                            <span>Job Path</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        {% elif current_education == '10th' and not field %}
+                        <!-- Third Level - Field Selection -->
+                        <div class="tree">
+                            <div class="node root-node">
+                                <div class="content active">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>{{ current_education }}</span>
+                                </div>
+                                <div class="children">
+                                    <div class="node">
+                                        <div class="content active">
+                                            <i class="fas fa-{% if path_type == 'education' %}book{% else %}briefcase{% endif %}"></i>
+                                            <span>{{ path_type|title }} Path</span>
+                                        </div>
+                                        <div class="children">
+                                            <form method="POST" class="branch-options">
+                                                <input type="hidden" name="education_level" value="{{ current_education }}">
+                                                <input type="hidden" name="path_type" value="{{ path_type }}">
+                                                {% if path_type == 'education' %}
+                                                    <button type="submit" class="btn btn-node" name="field" value="Engineering Diploma">
+                                                        <i class="fas fa-tools"></i>
+                                                        <span>Engineering Diploma</span>
+                                                    </button>
+                                                    <button type="submit" class="btn btn-node" name="field" value="Medical Field">
+                                                        <i class="fas fa-stethoscope"></i>
+                                                        <span>Medical Field</span>
+                                                    </button>
+                                                    <button type="submit" class="btn btn-node" name="field" value="Animal Husbandry">
+                                                        <i class="fas fa-paw"></i>
+                                                        <span>Animal Husbandry</span>
+                                                    </button>
+                                                    <button type="submit" class="btn btn-node" name="field" value="Various Diploma Courses">
+                                                        <i class="fas fa-certificate"></i>
+                                                        <span>Various Diploma Courses</span>
+                                                    </button>
+                                                {% else %}
+                                                    <button type="submit" class="btn btn-node" name="field" value="Government Jobs">
+                                                        <i class="fas fa-building"></i>
+                                                        <span>Government Jobs</span>
+                                                    </button>
+                                                {% endif %}
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% elif current_education == '12th' and field and not stream %}
+                        <!-- Fourth Level - Stream Selection -->
+                        <div class="tree">
+                            <div class="node root-node">
+                                <div class="content active">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>{{ current_education }}</span>
+                                </div>
+                                <div class="children">
+                                    <div class="node">
+                                        <div class="content active">
+                                            <i class="fas fa-{% if path_type == 'education' %}book{% else %}briefcase{% endif %}"></i>
+                                            <span>{{ path_type|title }} Path</span>
+                                        </div>
+                                        <div class="children">
+                                            <div class="node">
+                                                <div class="content active">
+                                                    <i class="fas fa-stream"></i>
+                                                    <span>{{ field }}</span>
+                                                </div>
+                                                <div class="children">
+                                                    <form method="POST" class="branch-options">
+                                                        <input type="hidden" name="education_level" value="{{ current_education }}">
+                                                        <input type="hidden" name="path_type" value="{{ path_type }}">
+                                                        <input type="hidden" name="field" value="{{ field }}">
+                                                        {% if field == 'Science' %}
+                                                            <button type="submit" class="btn btn-node" name="stream" value="PCM">
+                                                                <i class="fas fa-calculator"></i>
+                                                                <span>PCM</span>
+                                                            </button>
+                                                            <button type="submit" class="btn btn-node" name="stream" value="PCB">
+                                                                <i class="fas fa-dna"></i>
+                                                                <span>PCB</span>
+                                                            </button>
+                                                            <button type="submit" class="btn btn-node" name="stream" value="PCMB">
+                                                                <i class="fas fa-atom"></i>
+                                                                <span>PCMB</span>
+                                                            </button>
+                                                        {% else %}
+                                                            <button type="submit" class="btn btn-node" name="stream" value="{{ field }}">
+                                                                <i class="fas fa-stream"></i>
+                                                                <span>{{ field }}</span>
+                                                            </button>
+                                                        {% endif %}
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% else %}
+                        <!-- Final Level - Results -->
+                        <div class="tree">
+                            <div class="node root-node">
+                                <div class="content active">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>{{ current_education }}</span>
+                                </div>
+                                <div class="children">
+                                    <div class="node">
+                                        <div class="children results">
+                                            {% if current_education == '12th' %}
+                                            <div class="node">
+                                                <div class="content active">
+                                                    <i class="fas fa-stream"></i>
+                                                    <span>{{ stream }}</span>
+                                                </div>
+                                                <div class="children results">
+                                                    {% if path_type == 'education' %}
+                                                        {% if stream == 'Science' %}
+                                                            {% if paths.PCM %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-calculator"></i> PCM (Physics, Chemistry, Mathematics)</h5>
+                                                                <ul>
+                                                                    {% for option in paths.PCM.options %}
+                                                                    <li>{{ option }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                            {% if paths.PCB %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-microscope"></i> PCB (Physics, Chemistry, Biology)</h5>
+                                                                <ul>
+                                                                    {% for option in paths.PCB.options %}
+                                                                    <li>{{ option }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                            {% if paths.PCMB %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-flask"></i> PCMB (Physics, Chemistry, Mathematics, Biology)</h5>
+                                                                <ul>
+                                                                    {% for option in paths.PCMB.options %}
+                                                                    <li>{{ option }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                            {% if paths['Common Diplomas'] %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-certificate"></i> Common Diplomas (All Streams)</h5>
+                                                                <ul>
+                                                                    {% for diploma in paths['Common Diplomas'] %}
+                                                                    <li>{{ diploma }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                        {% else %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-graduation-cap"></i> {{ paths.title }}</h5>
+                                                                <ul>
+                                                                    {% for option in paths.options %}
+                                                                    <li>{{ option }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% if paths.benefit %}
+                                                            <div class="benefit">
+                                                                <i class="fas fa-star"></i> {{ paths.benefit }}
+                                                            </div>
+                                                            {% endif %}
+                                                        {% endif %}
+                                                    {% else %}
+                                                        {% if stream == 'Science' %}
+                                                            {% if paths.pcm_jobs %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-calculator"></i> PCM Related Jobs</h5>
+                                                                <ul>
+                                                                    {% for job in paths.pcm_jobs %}
+                                                                    <li>{{ job }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                            {% if paths.pcb_jobs %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-microscope"></i> PCB Related Jobs</h5>
+                                                                <ul>
+                                                                    {% for job in paths.pcb_jobs %}
+                                                                    <li>{{ job }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                        {% else %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-briefcase"></i> {{ paths.title }}</h5>
+                                                                <ul>
+                                                                    {% for job in paths.options %}
+                                                                    <li>{{ job }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            {% else %}
+                                            <div class="node">
+                                                <div class="children results">
+                                                    {% if path_type == 'education' %}
+                                                        <div class="result-group">
+                                                            <h5><i class="fas fa-graduation-cap"></i> {{ paths.title }}</h5>
+                                                            <ul>
+                                                                {% for option in paths.options %}
+                                                                <li>{{ option }}</li>
+                                                                {% endfor %}
+                                                            </ul>
+                                                            {% if paths.courses %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-book"></i> Available Courses</h5>
+                                                                <ul>
+                                                                    {% for course in paths.courses %}
+                                                                    <li>{{ course }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                            {% if paths.common_diplomas %}
+                                                            <div class="result-group">
+                                                                <h5><i class="fas fa-certificate"></i> Common Diplomas</h5>
+                                                                <ul>
+                                                                    {% for diploma in paths.common_diplomas %}
+                                                                    <li>{{ diploma }}</li>
+                                                                    {% endfor %}
+                                                                </ul>
+                                                            </div>
+                                                            {% endif %}
+                                                            {% if paths.benefit %}
+                                                            <div class="benefit">
+                                                                <i class="fas fa-star"></i> {{ paths.benefit }}
+                                                            </div>
+                                                            {% endif %}
+                                                    {% else %}
+                                                        <div class="result-group">
+                                                            <h5><i class="fas fa-briefcase"></i> {{ paths.title }}</h5>
+                                                            <ul>
+                                                                {% for job in paths.options %}
+                                                                <li>{{ job }}</li>
+                                                                {% endfor %}
+                                                            </ul>
+                                                        </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Back Buttons -->
+                    {% if current_education %}
+                    <div class="mt-4 d-flex justify-content-between">
+                        <form method="POST" class="d-inline">
+                            {% if stream %}
+                            <input type="hidden" name="education_level" value="{{ current_education }}">
+                            <input type="hidden" name="path_type" value="{{ path_type }}">
+                            <button type="submit" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Stream Selection
+                            </button>
+                            {% elif path_type %}
+                            <input type="hidden" name="education_level" value="{{ current_education }}">
+                            <button type="submit" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Path Type
+                            </button>
+                            {% endif %}
+                        </form>
+                        <a href="{{ url_for('explore_paths') }}" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Start Over
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tree-container {
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.content {
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    margin-bottom: 10px;
+    min-width: 150px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.content.active {
+    border-color: #007bff;
+    background: #007bff;
+    color: white;
+}
+
+.content i {
+    margin-right: 8px;
+}
+
+.children {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding-top: 20px;
+}
+
+.children::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    height: 20px;
+    width: 2px;
+    background: #ddd;
+}
+
+.branch-options {
+    display: flex;
+    gap: 20px;
+    position: relative;
+}
+
+.branch-options::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    height: 20px;
+    width: 2px;
+    background: #ddd;
+}
+
+.btn-node {
+    padding: 10px 20px;
+    border: 2px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    color: #333;
+    transition: all 0.3s;
+    min-width: 150px;
+}
+
+.btn-node:hover {
+    border-color: #007bff;
+    background: #007bff;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.results {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 10px;
+    max-width: 600px;
+}
+
+.result-group {
+    margin-bottom: 20px;
+}
+
+.result-group:last-child {
+    margin-bottom: 0;
+}
+
+.result-group h5 {
+    color: #007bff;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.result-group ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.result-group ul li {
+    padding: 5px 0;
+    position: relative;
+    padding-left: 20px;
+}
+
+.result-group ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #007bff;
+}
+
+@media (max-width: 768px) {
+    .branch-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn-node {
+        min-width: 200px;
+    }
+}
+</style>
+{% endblock %}

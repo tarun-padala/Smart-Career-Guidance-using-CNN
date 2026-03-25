@@ -1,0 +1,2 @@
+<h1 style="color: blue; font-size: 28px;">Welcome to My Interactive Website</h1>
+<p style="color: green; background-color: yellow;">This is a basic HTML page.</p>

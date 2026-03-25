@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-file-upload"></i> Upload Your Resume</h4>
+                </div>
+                <div class="card-body">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST" enctype="multipart/form-data" action="{{ url_for('upload_resume') }}">
+                        <div class="mb-4">
+                            <label for="education" class="form-label">Current Education Level</label>
+                            <select class="form-select" name="education" id="education" required>
+                                <option value="degree" selected>Degree</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="stream" class="form-label">Degree Stream</label>
+                            <select class="form-select" name="stream" id="stream" required>
+                                <option value="">Select your stream</option>
+                                <option value="B.Sc">B.Sc</option>
+                                <option value="B.Com">B.Com</option>
+                                <option value="B.A">B.A</option>
+                                <option value="BBA">BBA</option>
+                                <option value="BCA">BCA</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="B.E">B.E</option>
+                                <option value="B.Pharm">B.Pharm</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            <small class="text-muted">Prediction will be based on your selected degree stream.</small>
+                        </div>
+                        <div class="mb-4">
+                            <label for="resume" class="form-label">Upload Resume (PDF or DOC/DOCX)</label>
+                            <input type="file" class="form-control" name="resume" id="resume" accept=".pdf,.doc,.docx" required>
+                            <small class="text-muted">Supported formats: PDF, DOC, DOCX</small>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-upload me-2"></i>Upload and Analyze
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="alert alert-{{ category }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% if paths %}
+    <h2 class="mb-4">{{ paths.title or 'Career Paths' }}</h2>
+    {% if paths.benefit %}
+      <p><strong>Benefit:</strong> {{ paths.benefit }}</p>
+    {% endif %}
+    {% if paths.options %}
+      <h4>Options</h4>
+      <ul class="list-group mb-3">
+        {% for item in paths.options %}
+          <li class="list-group-item">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if paths.courses %}
+      <h4>Courses</h4>
+      <ul class="list-group mb-3">
+        {% for c in paths.courses %}
+          <li class="list-group-item">{{ c }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if paths.fields %}
+      <h4>Fields</h4>
+      <ul class="list-group mb-3">
+        {% for f in paths.fields %}
+          <li class="list-group-item">{{ f }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if paths.common_diplomas %}
+      <h4>Common Diplomas</h4>
+      <ul class="list-group mb-3">
+        {% for dpl in paths.common_diplomas %}
+          <li class="list-group-item">{{ dpl }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% else %}
+    <div class="alert alert-warning">No paths found for your selection. Please try again.</div>
+  {% endif %}
+</div>
+{% endblock %}
